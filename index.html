@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Order Your Favorite Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">foodie<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cart-count">0</span>
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="tagline">FRESH • DELICIOUS • HAPPY</p>
+        <h1>Good Food,<br>
+            <span>Good Mood!</span>
+        </h1>
+        <p>
+            Nikmati makanan dan minuman kekinian
+            favoritmu. Pesan sekarang dan rasakan
+            kelezatannya!
+        </p>
+        <a href="#menu" class="main-btn">Explore Menu →</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+             alt="Burger lezat">
+    </div>
+</section>
+
+<section class="features">
+    <div>🚚 <b>Fast Delivery</b><small>Pengiriman cepat</small></div>
+    <div>🥗 <b>Fresh Food</b><small>Bahan berkualitas</small></div>
+    <div>❤️ <b>Best Taste</b><small>Rasa istimewa</small></div>
+</section>
+
+<section class="menu-section" id="menu">
+    <div class="section-heading">
+        <p class="tagline">OUR SPECIAL MENU</p>
+        <h2>Explore Our Menu</h2>
+        <p>Pilih makanan favoritmu hari ini!</p>
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="filterMenu('Semua', this)">Semua</button>
+        <button class="category" onclick="filterMenu('Makanan', this)">Makanan</button>
+        <button class="category" onclick="filterMenu('Minuman', this)">Minuman</button>
+        <button class="category" onclick="filterMenu('Camilan', this)">Camilan</button>
+        <button class="category" onclick="filterMenu('Dessert', this)">Dessert</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search"
+               placeholder="Cari makanan favorit..."
+               oninput="searchMenu()">
+    </div>
+
+    <div class="product-grid" id="product-list"></div>
+</section>
+
+<section class="about" id="about">
+    <div>
+        <p class="tagline">ABOUT FOODIE</p>
+        <h2>Delicious Food,<br>Made With Love.</h2>
+        <p>
+            Foodie hadir untuk memberikan pengalaman
+            memesan makanan dan minuman kekinian
+            dengan mudah, cepat, dan menyenangkan.
+        </p>
+    </div>
+    <div class="about-icon">🍔</div>
+</section>
+
+<footer>
+    <h2>foodie<span>.</span></h2>
+    <p>Good Food, Good Mood!</p>
+    <p>© 2026 Foodie. All Rights Reserved.</p>
+</footer>
+
+<!-- CART MODAL -->
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeCart()">✕</button>
+        <h2>Keranjang Belanja 🛒</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="total">
+            <b>Total:</b>
+            <b id="cart-total">Rp0</b>
+        </div>
+
+        <button class="main-btn full" onclick="openCheckout()">
+            Checkout →
+        </button>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeCheckout()">✕</button>
+        <h2>Checkout Pesanan</h2>
+
+        <form id="checkout-form">
+            <label>Nama lengkap</label>
+            <input type="text" id="customer-name" required>
+
+            <label>Nomor WhatsApp</label>
+            <input type="tel" id="customer-phone" required>
+
+            <label>Alamat pengiriman</label>
+            <textarea id="customer-address" required></textarea>
+
+            <label>Metode pembayaran</label>
+            <select id="payment">
+                <option>COD</option>
+                <option>Transfer Bank (simulasi)</option>
+                <option>E-Wallet (simulasi)</option>
+            </select>
+
+            <button type="submit" class="main-btn full">
+                Buat Pesanan
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
